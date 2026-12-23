@@ -4,7 +4,8 @@ import { ThemeContext, type ThemeName } from './useTheme';
 const THEME_STORAGE_KEY = 'learnlingo_theme';
 
 const getInitialTheme = (): ThemeName => {
-  const saved = localStorage.getItem(THEME_STORAGE_KEY);
+  let saved: string | null = null;
+  try { saved = localStorage.getItem(THEME_STORAGE_KEY); } catch { /* Use the default theme. */ }
   if (saved === 'peach-red' || saved === 'blue' || saved === 'yellow') {
     return saved;
   }
@@ -16,7 +17,7 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
+    try { localStorage.setItem(THEME_STORAGE_KEY, theme); } catch { /* Theme remains active for this session. */ }
   }, [theme]);
 
   return (

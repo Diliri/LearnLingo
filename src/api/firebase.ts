@@ -12,6 +12,11 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID,
 };
 
-export const app = initializeApp(firebaseConfig);
-export const auth = getAuth(app);
-export const db = getDatabase(app);
+const valid = (value: unknown) =>
+  typeof value === 'string' && value.trim().length > 0 && !value.startsWith('ваш_');
+
+export const app = [firebaseConfig.apiKey, firebaseConfig.authDomain, firebaseConfig.projectId, firebaseConfig.appId].every(valid)
+  ? initializeApp(firebaseConfig)
+  : null;
+export const auth = app ? getAuth(app) : null;
+export const db = app && valid(firebaseConfig.databaseURL) ? getDatabase(app) : null;
