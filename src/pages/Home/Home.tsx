@@ -1,21 +1,52 @@
 import { Link } from 'react-router-dom';
+import heroSticker from '../../assets/hero-sticker.png';
+
+const STATS = [
+  { value: '32,000 +', label: 'Experienced tutors' },
+  { value: '300,000 +', label: '5-star tutor reviews' },
+  { value: '120 +', label: 'Subjects taught' },
+  { value: '200 +', label: 'Tutor nationalities' },
+] as const;
 
 export default function Home() {
-  return <section className="home">
-    <div className="hero">
-      <div className="hero-content">
-        <h1>Unlock your potential with the best <span>language</span> tutors<br /></h1>
-        <p className="hero-description">Embark on an Exciting Language Journey with Expert Language Tutors: Elevate your language proficiency to new heights by connecting with highly qualified and experienced tutors.</p>
-        <Link className="button button-primary hero-button" to="/teachers">Get started <span aria-hidden="true">→</span></Link>
+  return (
+    <section className="home">
+      <div className="hero">
+        <div className="hero-content">
+          <h1 className="hero-title">
+            Unlock your potential with the best{' '}
+            <span className="hero-highlight">language</span> tutors
+          </h1>
+          <p className="hero-description">
+            Embark on an Exciting Language Journey with Expert Language Tutors:
+            Elevate your language proficiency to new heights by connecting with
+            highly qualified and experienced tutors.
+          </p>
+          <Link className="button button-primary hero-button" to="/teachers">
+            Get started
+          </Link>
+        </div>
+
+        <div className="hero-media">
+          <img
+            src={heroSticker}
+            alt="Tutor with laptop"
+            className="hero-sticker"
+          />
+          <div className="hero-laptop" aria-hidden="true">
+            <span className="hero-laptop-emblem" />
+          </div>
+        </div>
       </div>
-      <div className="hero-aside">
-        <h2>Your next conversation starts here.</h2>
-        <ol className="hero-steps">
-          <li><span aria-hidden="true">✓</span><div><strong>Find your language</strong><p>Choose the language and level you want to practice.</p></div></li>
-          <li><span aria-hidden="true">✓</span><div><strong>Meet your match</strong><p>Compare profiles, reviews and lesson prices.</p></div></li>
-          <li><span aria-hidden="true">✓</span><div><strong>Plan a first lesson</strong><p>Open a trial lesson form directly from a teacher's profile.</p></div></li>
-        </ol>
-      </div>
-    </div>
-  </section>;
+
+      <dl className="stats-bar" aria-label="Platform statistics">
+        {STATS.map(({ value, label }) => (
+          <div className="stats-item" key={label}>
+            <dt className="stats-label">{label}</dt>
+            <dd className="stats-value">{value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
 }
