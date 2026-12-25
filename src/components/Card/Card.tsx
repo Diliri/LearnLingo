@@ -30,7 +30,12 @@ export function Card({ teacher }: { teacher: Teacher }) {
           onClick={() => user ? toggleFavorite(teacher.id) : openAuth('login')}>{favorite ? '♥' : '♡'}</button>
       </div>
       <div className="teacher-metrics">
-        <span>★ <strong>{teacher.rating}</strong> rating</span>
+        <span className="teacher-rating">
+          <svg className="star-icon" width="16" height="16" aria-hidden="true">
+            <use href="src/assets/symbol-defs.svg#icon-star" />
+          </svg>
+          Rating: <strong>{teacher.rating}</strong>
+        </span>
         <span>{teacher.lessons_done} lessons</span>
         <span className="teacher-rate"><strong>${teacher.price_per_hour}</strong> / hour</span>
       </div>

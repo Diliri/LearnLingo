@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import heroSticker from '../../assets/hero-sticker.png';
+import { HeroComputer } from '../../components/HeroComputer/HeroComputer';
 
 const STATS = [
   { value: '32,000 +', label: 'Experienced tutors' },
@@ -33,9 +34,7 @@ export default function Home() {
             alt="Tutor with laptop"
             className="hero-sticker"
           />
-          <div className="hero-laptop" aria-hidden="true">
-            <span className="hero-laptop-emblem" />
-          </div>
+          <HeroComputer className="hero-laptop" />
         </div>
       </div>
 
