@@ -2,10 +2,10 @@ import * as yup from 'yup';
 
 export const bookingReasons = [
   'Career and business',
-  'School or university',
-  'Relocation',
-  'Exams',
-  'Travel and personal interest',
+  'Lesson for kids',
+  'Living abroad',
+  'Exams and coursework',
+  'Culture, travel or hobby',
 ] as const;
 
 export const bookingSchema = yup.object({

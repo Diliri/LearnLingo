@@ -1,6 +1,7 @@
 export interface Review {
   reviewer_name: string;
   reviewer_rating: number;
+  reviewer_avatar?: string;
   comment: string;
 }
 

@@ -33,8 +33,13 @@ export function Navigation({ openAuth }: { openAuth: (mode: AuthMode) => void })
           <button type="button" className="button button-outline" onClick={() => {
             setError('');
             void logout().catch(() => setError('Could not log out. Please retry.'));
-          }}>Log out</button></>
-        : <><button className="button button-plain" type="button" onClick={() => openAuth('login')}>Log in</button>
+          }}><svg className="icon-log-out" width="20" height="20" aria-hidden="true">
+            <use href="src/assets/symbol-defs.svg#icon-log-out" />
+          </svg>Log out</button></>
+        : <><button className="button button-plain" type="button" onClick={() => openAuth('login')}>
+          <svg className="icon-log-in" width="20" height="20" aria-hidden="true">
+            <use href="src/assets/symbol-defs.svg#icon-log-in" />
+          </svg>Log in</button>
           <button className="button button-primary" type="button" onClick={() => openAuth('register')}>Registration</button></>
       )}
       {error && <span className="field-error" role="alert">{error}</span>}
